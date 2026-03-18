@@ -1,4 +1,4 @@
-﻿import { open, Database } from 'sqlite';
+import { open, Database } from 'sqlite';
 import sqlite3 from 'sqlite3';
 import path from 'path';
 
@@ -12,26 +12,21 @@ export async function initDatabase(): Promise<Database<sqlite3.Database, sqlite3
     driver: sqlite3.Database
   });
 
-  // 启用外键约束
   await db.run('PRAGMA foreign_keys = ON');
 
-  // 创建用户表
-  await db.exec(`
-    CREATE TABLE IF NOT EXISTS users (
+  await db.exec(`CREATE TABLE IF NOT EXISTS users (
       id TEXT PRIMARY KEY,
-      openid TEXT UNIQUE NOT NULL,
+      openid TEXT UNIQUE,
       unionid TEXT,
+      phone TEXT UNIQUE,
       nickname TEXT,
       avatarUrl TEXT,
       gender INTEGER,
       createdAt TEXT NOT NULL,
       updatedAt TEXT NOT NULL
-    )
-  `);
+    )`);
 
-  // 创建测算记录表
-  await db.exec(`
-    CREATE TABLE IF NOT EXISTS divinations (
+  await db.exec(`CREATE TABLE IF NOT EXISTS divinations (
       id TEXT PRIMARY KEY,
       userId TEXT NOT NULL,
       keyword TEXT NOT NULL,
@@ -43,8 +38,7 @@ export async function initDatabase(): Promise<Database<sqlite3.Database, sqlite3
       formData TEXT NOT NULL,
       createdAt TEXT NOT NULL,
       FOREIGN KEY (userId) REFERENCES users(id)
-    )
-  `);
+    )`);
 
   console.log('Database initialized successfully');
   return db;

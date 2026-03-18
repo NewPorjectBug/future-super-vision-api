@@ -1,8 +1,9 @@
-// 用户数据类型
+// User type
 export interface User {
   id: string;
-  openid: string;
+  openid?: string;
   unionid?: string;
+  phone?: string;
   nickname?: string;
   avatarUrl?: string;
   gender?: number;
@@ -10,7 +11,7 @@ export interface User {
   updatedAt: string;
 }
 
-// 测算表单数据
+// Divination form
 export interface DivinationForm {
   nickname: string;
   birthDate: string;
@@ -18,7 +19,7 @@ export interface DivinationForm {
   focus: 'career' | 'emotion' | 'plan' | 'daily';
 }
 
-// 测算结果数据
+// Divination result
 export interface DivinationResult {
   id: string;
   userId: string;
@@ -32,14 +33,14 @@ export interface DivinationResult {
   createdAt: string;
 }
 
-// API 响应格式
+// API Response
 export interface ApiResponse<T = any> {
   code: number;
   message: string;
   data: T;
 }
 
-// 微信登录响应
+// WeChat login response
 export interface WechatLoginResponse {
   openid: string;
   session_key: string;
@@ -50,4 +51,26 @@ export interface WechatLoginResponse {
 export interface JwtPayload {
   userId: string;
   openid: string;
+}
+
+// SMS Request
+export interface SmsRequest {
+  phone: string;
+}
+
+// SMS Response
+export interface SmsResponse {
+  phone: string;
+  code?: string;
+}
+
+// Phone login request
+export interface PhoneLoginRequest {
+  phone: string;
+  code: string;
+}
+
+// WeChat QR login request
+export interface WechatQrLoginRequest {
+  code: string;
 }
